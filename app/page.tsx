@@ -1,37 +1,27 @@
-"use client";
-
-import { useState } from "react";
-import LoadingScreen from "@/components/LoadingScreen"; // adjust path to wherever you put it
-import Navbar from "./components/Navbar/Navbar";
-import Hero from "./(root)/Hero/Hero";
-import Experience from "./(root)/Experience/Experience";
-import Techstack from "./(root)/Techstack/Techstack";
-import Portfolio from "./(root)/Portfolio/Portfolio";
-import Footer from "./components/Footer/Footer";
-import Contact from "./contacts/page";
+import Nav from "./_ui/Nav";
+import Splash from "./_ui/Splash";
+import { Ambient } from "./_ui/Motion";
+import Hero from "./_ui/Hero";
+import Work from "./_ui/Work";
+import Numbers from "./_ui/Numbers";
+import Journey from "./_ui/Journey";
+import Stack from "./_ui/Stack";
+import Contact from "./_ui/Contact";
+import Footer from "./_ui/Footer";
 
 export default function Home() {
-  const [loaded, setLoaded] = useState(false);
-
   return (
-    <>
-      {!loaded && <LoadingScreen onComplete={() => setLoaded(true)} />}
-
-      <div
-        style={{
-          opacity: loaded ? 1 : 0,
-          transition: "opacity 0.6s ease",
-          pointerEvents: loaded ? "auto" : "none",
-        }}
-      >
-        <Navbar />
-        <Hero />
-        <Experience />
-        <Techstack />
-        <Portfolio />
-        <Contact />
-        <Footer />
-      </div>
-    </>
+    <main className="site">
+      <Splash />
+      <Ambient />
+      <Nav />
+      <Hero />
+      <Work />
+      <Numbers />
+      <Journey />
+      <Stack />
+      <Contact />
+      <Footer />
+    </main>
   );
 }

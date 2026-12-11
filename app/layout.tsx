@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Syne } from "next/font/google";
+import { Syne, Space_Mono } from "next/font/google";
 import "./globals.css";
 
-const syne = Syne({
-  weight: ["400", "500", "600", "700", "800"],
-  subsets: ["latin"],
-  display: "swap",
-});
+const display = Syne({ weight: ["400", "500", "600", "700", "800"], subsets: ["latin"], display: "swap" });
+const mono = Space_Mono({ weight: ["400", "700"], subsets: ["latin"], display: "swap", variable: "--font-mono" });
 
 export const metadata: Metadata = {
   title: {
@@ -124,7 +121,7 @@ function PersonSchema() {
     sameAs: [
       "https://github.com/yur1-dev",
       "https://www.linkedin.com/in/yuri-esber-9422b1227/",
-      "https://t.me/yuri_roc",
+      "https://t.me/yuri_dev",
     ],
   };
 
@@ -157,7 +154,7 @@ export default function RootLayout({
           `}
         </Script>
       </head>
-      <body className={`${syne.className} antialiased bg-[#060608] text-white`}>
+      <body className={`${display.className} ${mono.variable} antialiased bg-[#060608] text-white`}>
         <PersonSchema />
         {children}
       </body>
