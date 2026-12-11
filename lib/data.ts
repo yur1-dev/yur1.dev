@@ -159,6 +159,22 @@ export const EXTRA_PROJECTS: Project[] = [
     color: "#a855f7",
     status: "In development",
   },
+  {
+    id: 13,
+    title: "3rd Space",
+    subtitle: "Where coffee, community and creativity come together",
+    description:
+      "The full website and ordering system for 3RD SPACE, a café and community hangout open daily from 8am to midnight. Guests browse the live menu by category, order online and track their order, collect food and drink vouchers, check events, see the gallery and post on the community board. Behind it sits an admin dashboard for the team, a directory of partner shops, and an Android POS app.",
+    imageSrc: "/shots/3rdspace-home.jpg",
+    gallery: ["/shots/3rdspace-home.jpg", "/shots/3rdspace-menu.jpg", "/shots/3rdspace-store.jpg"],
+    technologies: ["Next.js 15", "MongoDB", "Tailwind", "Framer Motion", "AWS S3", "Capacitor"],
+    features: ["Online ordering + order tracking", "Digital vouchers", "Events, gallery & community board", "Admin dashboard + Android POS"],
+    liveDemoLink: "https://www.3rdspace.shop",
+    year: "2026",
+    category: "Café / Web app",
+    color: "#e9c46a",
+    status: "Live",
+  },
 ];
 
 PROJECTS.splice(1, 0, ...EXTRA_PROJECTS);
