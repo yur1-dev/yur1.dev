@@ -4,7 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { useRef, useState, type CSSProperties } from "react";
-import { PROJECTS, type Project } from "@/lib/data";
+import { PROJECTS as ALL, type Project } from "@/lib/data";
+
+const PROJECTS = ALL.filter((x) => x.title !== "Clashpoint");
 
 export default function Portfolio({ onOpen }: { onOpen: (p: Project) => void }) {
   const [i, setI] = useState(0);
