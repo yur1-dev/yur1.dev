@@ -92,8 +92,8 @@ function makeMaterials(isMobile: boolean) {
 
 function Sea({ pointer, mobile }: { pointer: P; mobile: boolean }) {
   const { camera, gl } = useThree();
-  const cols = mobile ? 110 : 220;
-  const rows = mobile ? 46 : 84;
+  const cols = mobile ? 90 : 180;
+  const rows = mobile ? 40 : 70;
   const geo = useMemo(() => {
     const pos: number[] = [];
     const lp: number[] = [];
@@ -116,9 +116,19 @@ function Sea({ pointer, mobile }: { pointer: P; mobile: boolean }) {
   const plane = useMemo(() => new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), []);
   const hit = useMemo(() => new THREE.Vector3(), []);
   const seen = useRef(0);
+  const perf = useRef({ t: 0, n: 0, low: false });
 
   useFrame((s, dt) => {
     const u = mats.uniforms;
+    // adaptive quality: if frames are slow for ~1.5s, drop to 1x pixel ratio and fewer lit points
+    const pf = perf.current;
+    if (!pf.low) {
+      pf.t += dt; pf.n++;
+      if (pf.n >= 90) {
+        if (pf.t / pf.n > 0.026) { gl.setPixelRatio(1); u.uPx.value = 1; pf.low = true; }
+        pf.t = 0; pf.n = 0;
+      }
+    }
     u.uTime.value = s.clock.elapsedTime;
     u.uPx.value = gl.getPixelRatio();
     let on = 0;
@@ -168,7 +178,7 @@ export default function Waves() {
 
   return (
     <div ref={wrap} className="waves" aria-hidden="true">
-      <Canvas dpr={[1, 1.6]} frameloop={visible ? "always" : "never"} camera={{ position: [0, 4.2, 10], fov: 46 }} gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}>
+      <Canvas dpr={[1, 1.25]} frameloop={visible ? "always" : "never"} camera={{ position: [0, 4.2, 10], fov: 46 }} gl={{ antialias: false, alpha: true, powerPreference: "high-performance" }}>
         <Sea pointer={pointer} mobile={mobile} />
       </Canvas>
     </div>
