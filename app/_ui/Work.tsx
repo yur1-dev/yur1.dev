@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState, type CSSProperties } from "react";
 import { PROJECTS, type Project } from "@/lib/data";
 import Archive from "./Archive";
+import Portfolio from "./Portfolio";
 import { Reveal, Spotlight, Words } from "./Motion";
 
 export function ProjectCard({ p, onOpen, big = false, index = 0 }: { p: Project; onOpen: (p: Project) => void; big?: boolean; index?: number }) {
@@ -135,7 +136,6 @@ export function ProjectModal({ p, onClose }: { p: Project | null; onClose: () =>
 
 export default function Work() {
   const [open, setOpen] = useState<Project | null>(null);
-  const [feat, ...rest] = PROJECTS;
   return (
     <section id="work" className="sec">
       <div className="wrap">
@@ -147,16 +147,8 @@ export default function Work() {
         </h2>
 
         <Reveal>
-          <ProjectCard p={feat} onOpen={setOpen} big index={0} />
+          <Portfolio onOpen={setOpen} />
         </Reveal>
-
-        <div className="pgrid">
-          {rest.map((p, i) => (
-            <Reveal key={p.id} delay={(i % 2) * 0.08}>
-              <ProjectCard p={p} onOpen={setOpen} index={i + 1} />
-            </Reveal>
-          ))}
-        </div>
 
         <Archive />
       </div>

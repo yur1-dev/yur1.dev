@@ -56,7 +56,7 @@ export const PROJECTS: Project[] = [
     subtitle: "See it first. Buy it from any chain.",
     description:
       "A multi-chain token scanner and trading app. It ranks fresh tokens on Solana, Base, Ethereum, BNB Chain, Monad, Arc and Robinhood Chain by momentum, tracks every call from the market cap where it was spotted, and lets you buy with the stablecoins you already hold. Includes pro charts, paper trading, a Telegram bot and an Android app.",
-    imageSrc: "/wraith-cover.png",
+    imageSrc: "/wraith-cover.jpg",
     wide: true,
     technologies: ["Next.js", "TypeScript", "Three.js", "Solana", "MongoDB"],
     features: ["7 networks, one balance", "Live signal scanner", "Pro charts + paper trading", "Telegram alerts"],
@@ -150,7 +150,7 @@ export const EXTRA_PROJECTS: Project[] = [
     subtitle: "Build your hero. Win the clash.",
     description:
       "A 5v5 mobile hero shooter in Unity. Aim decides who survives, items decide who wins: Dota-style itemization and lanes with FPS/TPS combat and 10 to 15 minute matches. Five launch heroes (Gravedigger, Lamplighter, Stormcaller, Marsh Witch, Scarecrow), each with their own kit and ultimate. Currently a playable prototype with an Android build.",
-    imageSrc: "/clashpoint.png",
+    imageSrc: "/clashpoint.jpg",
     pos: "62% 50%",
     technologies: ["Unity", "C#", "Android", "Blender"],
     features: ["5v5 hero shooter", "MOBA-style items & gold", "5 unique heroes + ultimates", "Android build"],
