@@ -1,3 +1,4 @@
+import { REPOS } from "./repos";
 // Single source of truth for the whole portfolio. Edit content here.
 
 export const BIRTH = { year: 2001, month: 0, day: 5 }; // January 5, 2001
@@ -238,8 +239,8 @@ export const STACK = STACK_GROUPS.flatMap((g) => g.items);
 
 export const STATS = [
   { n: 5, suffix: "+", label: "Years building, since 2021" },
-  { n: 38, suffix: "", label: "Public repos" },
-  { n: 25, suffix: "", label: "Live sites" },
+  { n: REPOS.filter((r) => r.name !== "yur1-dev").length, suffix: "", label: "Public repos" },
+  { n: REPOS.filter((r) => r.live).length, suffix: "", label: "Live sites" },
   { n: 7, suffix: "", label: "Chains in Wraith" },
 ];
 

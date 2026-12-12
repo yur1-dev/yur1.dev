@@ -1,7 +1,7 @@
 "use client";
 import { motion } from "framer-motion";
 import { useEffect, useMemo, useState } from "react";
-import { REPOS, type Repo } from "@/lib/repos";
+import { EARLY_REPOS, MAIN_REPOS, OWNERS, REPOS, type Repo } from "@/lib/repos";
 import { Reveal } from "./Motion";
 
 export const LANG_COLOR: Record<string, string> = {
@@ -15,16 +15,25 @@ const SKIP = new Set(["yur1-dev"]); // the profile README repo
 const DAY = 86400000;
 const t = (d: string) => new Date(d).getTime();
 
+type GH = Array<{ name: string; language: string | null; created_at: string; pushed_at: string; homepage: string | null; description: string | null; fork: boolean }>;
+const load = (owner: string, fallback: Repo[]): Promise<Repo[]> =>
+  fetch(`https://api.github.com/users/${owner}/repos?per_page=100&sort=pushed`)
+    .then((r) => (r.ok ? r.json() : Promise.reject()))
+    .then((d: GH) =>
+      Array.isArray(d) && d.length
+        ? d.filter((r) => !r.fork).map((r) => ({ owner, name: r.name, lang: r.language, created: r.created_at.slice(0, 10), pushed: r.pushed_at.slice(0, 10), live: r.homepage || null, desc: r.description }))
+        : fallback,
+    )
+    .catch(() => fallback);
+
 export function useRepos() {
   const [repos, setRepos] = useState<Repo[]>(REPOS);
   useEffect(() => {
-    fetch("https://api.github.com/users/yur1-dev/repos?per_page=100&sort=pushed")
-      .then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then((d: Array<{ name: string; language: string | null; created_at: string; pushed_at: string; homepage: string | null; description: string | null; fork: boolean }>) => {
-        if (Array.isArray(d) && d.length)
-          setRepos(d.filter((r) => !r.fork).map((r) => ({ name: r.name, lang: r.language, created: r.created_at.slice(0, 10), pushed: r.pushed_at.slice(0, 10), live: r.homepage || null, desc: r.description })));
-      })
-      .catch(() => {});
+    // both accounts: the current one and the first one (Dec 2021). yur1.dev lives on both, keep the current copy.
+    Promise.all([load(OWNERS.main, MAIN_REPOS), load(OWNERS.early, EARLY_REPOS)]).then(([m, e]) => {
+      const have = new Set(m.map((x) => x.name));
+      setRepos([...m, ...e.filter((x) => !have.has(x.name))]);
+    });
   }, []);
   return repos;
 }
@@ -55,7 +64,7 @@ export default function Archive() {
         <Reveal>
           <h3>Every repo on a timeline</h3>
           <p>
-            {all.length} public repositories · {all.filter((r) => r.live).length} deployed · each bar runs from first commit to last push. Hover a row, click to open it.
+            {all.length} public repositories · {all.filter((r) => r.live).length} deployed · each bar runs from first commit to last push, from my first account in 2021 to today. Hover a row, click to open it.
           </p>
         </Reveal>
       </div>
@@ -88,7 +97,7 @@ export default function Archive() {
             const color = LANG_COLOR[r.lang ?? ""] ?? "#8d8d94";
             const days = Math.max(1, Math.round((t(r.pushed) - t(r.created)) / DAY) + 1);
             return (
-              <a key={r.name} className="gr" href={r.live ?? `https://github.com/yur1-dev/${r.name}`} target="_blank" rel="noopener noreferrer">
+              <a key={r.name} className="gr" href={r.live ?? `https://github.com/${r.owner ?? OWNERS.main}/${r.name}`} target="_blank" rel="noopener noreferrer">
                 <span className="gr-n">{r.name}</span>
                 <span className="gr-t">
                   <motion.i

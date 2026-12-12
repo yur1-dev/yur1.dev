@@ -1,6 +1,7 @@
 // Snapshot of github.com/yur1-dev (public repos).
-export type Repo = { name: string; lang: string | null; created: string; pushed: string; live: string | null; desc: string | null };
-export const REPOS: Repo[] = [
+export type Repo = { owner?: string; name: string; lang: string | null; created: string; pushed: string; live: string | null; desc: string | null };
+const MAIN: Repo[] = [
+  {"name": "phinviet-landing", "lang": "TypeScript", "created": "2026-12-12", "pushed": "2026-12-12", "live": "https://phinviet-landing.vercel.app", "desc": null},
   {"name": "koka", "lang": "TypeScript", "created": "2025-10-20", "pushed": "2026-10-30", "live": null, "desc": null},
   {"name": "yur1.lms", "lang": "TypeScript", "created": "2026-09-27", "pushed": "2026-09-27", "live": "https://yur1-lms.vercel.app", "desc": null},
   {"name": "trenchers-terminal", "lang": "TypeScript", "created": "2025-09-07", "pushed": "2026-08-24", "live": null, "desc": null},
@@ -40,3 +41,26 @@ export const REPOS: Repo[] = [
   {"name": "svs-website", "lang": "JavaScript", "created": "2025-02-16", "pushed": "2025-02-16", "live": "https://solanavibestation.vercel.app", "desc": null},
   {"name": "puponsol", "lang": "CSS", "created": "2025-02-16", "pushed": "2025-02-16", "live": "https://puponsol.vercel.app", "desc": null},
 ];
+
+// First GitHub account (Rii1126, opened Dec 2021): the early work, 2022 to 2024. Own repos only, forks left out.
+const EARLY: Repo[] = [
+  { name: "smartcontract", lang: null, created: "2022-03-01", pushed: "2022-03-01", live: null, desc: null },
+  { name: "yuridesigns-xyz", lang: "CSS", created: "2022-11-08", pushed: "2023-02-11", live: null, desc: null },
+  { name: "shin.acads.github.io", lang: "HTML", created: "2022-11-12", pushed: "2022-11-12", live: null, desc: null },
+  { name: "coinmarket-cap-clone", lang: "TypeScript", created: "2023-01-19", pushed: "2023-01-19", live: null, desc: null },
+  { name: "-mcaps", lang: null, created: "2023-01-22", pushed: "2023-01-22", live: null, desc: null },
+  { name: "yuri-designs", lang: "TypeScript", created: "2024-02-13", pushed: "2024-02-13", live: "https://yuri-designs.vercel.app", desc: null },
+  { name: "nicknosenose", lang: "HTML", created: "2024-03-11", pushed: "2024-03-14", live: "https://nicknosenose.vercel.app", desc: null },
+  { name: "pup-landing", lang: "CSS", created: "2024-03-22", pushed: "2024-03-26", live: "https://pup-landing.vercel.app", desc: null },
+  { name: "duchiwifhat-landing", lang: "CSS", created: "2024-03-24", pushed: "2024-03-25", live: "https://duchiwifhat-landing.vercel.app", desc: null },
+  { name: "migs", lang: null, created: "2024-04-21", pushed: "2024-04-21", live: null, desc: null },
+  { name: "ufuy", lang: null, created: "2024-04-21", pushed: "2024-04-21", live: null, desc: null },
+  { name: "test-svs", lang: "JavaScript", created: "2024-08-24", pushed: "2024-08-24", live: "https://test-svs.vercel.app", desc: null },
+  { name: "test-svs-website", lang: null, created: "2024-08-26", pushed: "2024-08-26", live: null, desc: null },
+  { name: "svs-portal", lang: "JavaScript", created: "2024-09-11", pushed: "2024-09-12", live: "https://svs-portal-one.vercel.app", desc: null },
+].map((x) => ({ ...x, owner: "Rii1126" }));
+
+export const OWNERS = { main: "yur1-dev", early: "Rii1126" } as const;
+export const MAIN_REPOS: Repo[] = MAIN.map((x) => ({ ...x, owner: OWNERS.main }));
+export const EARLY_REPOS: Repo[] = EARLY;
+export const REPOS: Repo[] = [...MAIN_REPOS, ...EARLY_REPOS];
