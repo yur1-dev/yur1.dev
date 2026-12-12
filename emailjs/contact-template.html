@@ -1,0 +1,75 @@
+<!-- EmailJS template for the portfolio contact form.
+     Paste into: EmailJS dashboard > Email Templates > template_syz4b1l > Content > "Edit Content" > Code editor.
+     Subject:    New message from {{from_name}} · yur1.xyz
+     To:         yuriesb01@gmail.com
+     Reply To:   {{from_email}}
+     Variables:  {{from_name}}  {{from_email}}  {{message}}
+     Built with tables + inline styles + solid colors so Gmail/Outlook render it the same (no gradient text). -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#0b0b0d" style="background:#0b0b0d;margin:0;padding:0;">
+  <tr>
+    <td align="center" style="padding:32px 16px;">
+      <table role="presentation" width="560" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:560px;">
+
+        <!-- brand -->
+        <tr>
+          <td style="padding:0 4px 18px 4px;font-family:Arial,Helvetica,sans-serif;font-size:13px;letter-spacing:3px;color:#a3e635;font-weight:700;">
+            YUR1.XYZ
+          </td>
+        </tr>
+
+        <!-- card -->
+        <tr>
+          <td bgcolor="#141418" style="background:#141418;border:1px solid #26262c;border-top:3px solid #a3e635;border-radius:14px;padding:32px 30px;">
+
+            <div style="font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:2px;color:#8b8b95;text-transform:uppercase;margin:0 0 10px 0;">
+              New message from your portfolio
+            </div>
+            <div style="font-family:Arial,Helvetica,sans-serif;font-size:28px;line-height:34px;font-weight:700;color:#ffffff;margin:0 0 26px 0;">
+              {{from_name}}
+            </div>
+
+            <!-- from -->
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid #26262c;">
+              <tr>
+                <td style="padding:16px 0 4px 0;font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:2px;color:#8b8b95;text-transform:uppercase;">Reply to</td>
+              </tr>
+              <tr>
+                <td style="padding:0 0 18px 0;font-family:Arial,Helvetica,sans-serif;font-size:16px;color:#ffffff;">
+                  <a href="mailto:{{from_email}}" style="color:#a3e635;text-decoration:none;font-weight:600;">{{from_email}}</a>
+                </td>
+              </tr>
+            </table>
+
+            <!-- message -->
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid #26262c;">
+              <tr>
+                <td style="padding:16px 0 10px 0;font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:2px;color:#8b8b95;text-transform:uppercase;">Message</td>
+              </tr>
+              <tr>
+                <td bgcolor="#1c1c22" style="background:#1c1c22;border-left:3px solid #a3e635;border-radius:8px;padding:18px 20px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:25px;color:#f4f4f5;white-space:pre-wrap;">{{message}}</td>
+              </tr>
+            </table>
+
+            <!-- button -->
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:26px;">
+              <tr>
+                <td bgcolor="#a3e635" style="background:#a3e635;border-radius:999px;">
+                  <a href="mailto:{{from_email}}?subject=Re:%20Your%20message%20on%20yur1.xyz" style="display:inline-block;padding:14px 28px;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:700;color:#0b0b0d;text-decoration:none;letter-spacing:.5px;">Reply to {{from_name}} &rarr;</a>
+                </td>
+              </tr>
+            </table>
+
+          </td>
+        </tr>
+
+        <!-- footer -->
+        <tr>
+          <td style="padding:18px 4px 0 4px;font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#6b6b75;">
+            Sent from the contact form on <a href="https://yur1.xyz" style="color:#a3e635;text-decoration:none;">yur1.xyz</a>
+          </td>
+        </tr>
+
+      </table>
+    </td>
+  </tr>
+</table>

@@ -209,16 +209,52 @@ export const STUDIES = [
   { image: "/scholastica.png", duration: "2015 — 2017", institution: "Scholastica de Leau Mer Academy", degree: "High School Diploma", details: "Basic programming and minor subjects." },
 ];
 
-export const STACK = [
-  { name: "React", src: "/react.svg" },
-  { name: "Next.js", src: "/nextjs.svg" },
-  { name: "TypeScript", src: "/typescript.svg" },
-  { name: "Tailwind CSS", src: "/tailwindcss.svg" },
-  { name: "Node.js", src: "/nodejs.png" },
-  { name: "MongoDB", src: "/mongodb.png" },
-  { name: "Figma", src: "/figma.svg" },
-  { name: "shadcn/ui", src: "/shadcn.svg" },
+export const STACK_GROUPS = [
+  {
+    group: "Frontend",
+    items: [
+      { name: "React", src: "/react.svg" },
+      { name: "Next.js", src: "/nextjs.svg" },
+      { name: "TypeScript", src: "/typescript.svg" },
+      { name: "Tailwind CSS", src: "/tailwindcss.svg" },
+      { name: "Framer Motion", src: "/stack/framer.svg" },
+      { name: "Three.js", src: "/stack/threejs.svg" },
+    ],
+  },
+  {
+    group: "Backend & data",
+    items: [
+      { name: "Node.js", src: "/nodejs.png" },
+      { name: "MongoDB", src: "/mongodb.png" },
+      { name: "Upstash Redis", src: "/stack/upstash.svg" },
+      { name: "AWS S3", src: "/stack/s3.svg" },
+    ],
+  },
+  {
+    group: "Web3",
+    items: [{ name: "Solana", src: "/stack/solana.svg" }],
+  },
+  {
+    group: "Mobile & games",
+    items: [
+      { name: "Capacitor", src: "/stack/capacitor.svg" },
+      { name: "Android", src: "/stack/android.svg" },
+      { name: "PWA", src: "/stack/pwa.svg" },
+      { name: "Unity", src: "/stack/unity.svg" },
+      { name: "C#", src: "/stack/csharp.svg" },
+      { name: "Blender", src: "/stack/blender.svg" },
+    ],
+  },
+  {
+    group: "Design",
+    items: [
+      { name: "Figma", src: "/figma.svg" },
+      { name: "shadcn/ui", src: "/shadcn.svg" },
+    ],
+  },
 ];
+
+export const STACK = STACK_GROUPS.flatMap((g) => g.items);
 
 export const STATS = [
   { n: 5, suffix: "+", label: "Years building" },

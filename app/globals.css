@@ -638,3 +638,10 @@ html.cx,html.cx *{cursor:auto!important}
 .mobile-menu .mm-list button { font-size: clamp(26px, 7.4vw, 36px); gap: 12px; padding: 10px 0; min-width: 0; }
 .mobile-menu .mm-list button span { min-width: 0; overflow-wrap: anywhere; }
 .mobile-menu { background: rgba(6,6,8,.97); -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px); }
+
+/* stack groups */
+.sgroup { margin-top: 34px; }
+.sgroup:first-of-type { margin-top: 44px; }
+.sgroup-h { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; font: 500 12px var(--mono, "Space Mono", monospace); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.sgroup-h i { flex: 1; height: 1px; background: var(--border); }
+.sgroup-h em { font-style: normal; color: var(--accent, #a3e635); }
