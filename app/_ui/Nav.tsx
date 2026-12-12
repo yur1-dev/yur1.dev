@@ -141,20 +141,34 @@ export default function Nav({ home = true }: { home?: boolean }) {
       <AnimatePresence>
         {menu && (
           <motion.div className="mobile-menu" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-            {NAV.map((n, i) => (
-              <motion.button
-                key={n.id}
-                initial={{ y: 30, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ delay: 0.05 * i, ease: [0.22, 1, 0.36, 1] }}
-                onClick={() => go(n.id)}
-              >
-                {n.label}
-              </motion.button>
-            ))}
-            <Link href="/projects" onClick={() => setMenu(false)}>
-              All projects
-            </Link>
+            <div className="mm-list">
+              {NAV.map((n, i) => (
+                <motion.button
+                  key={n.id}
+                  className={active === n.id && home ? "on" : ""}
+                  initial={{ y: 24, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  transition={{ delay: 0.04 * i + 0.05, ease: [0.22, 1, 0.36, 1] }}
+                  onClick={() => go(n.id)}
+                >
+                  <em>{String(i + 1).padStart(2, "0")}</em>
+                  <span>{n.label}</span>
+                </motion.button>
+              ))}
+              <motion.div initial={{ y: 24, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.04 * NAV.length + 0.05, ease: [0.22, 1, 0.36, 1] }}>
+                <Link href="/projects" className="mm-cta" onClick={() => setMenu(false)}>
+                  All projects <b>→</b>
+                </Link>
+              </motion.div>
+            </div>
+            <div className="mm-foot">
+              <a href={`mailto:${ME.email}`}>{ME.email}</a>
+              <div>
+                <a href={ME.telegram} target="_blank" rel="noreferrer">Telegram</a>
+                <a href={ME.github} target="_blank" rel="noreferrer">GitHub</a>
+                <a href={ME.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+              </div>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
