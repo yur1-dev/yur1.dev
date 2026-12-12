@@ -45,6 +45,8 @@ export type Project = {
   fit?: "cover" | "contain";
   pos?: string;
   gallery?: string[];
+  video?: string;
+  poster?: string;
   wide?: boolean;
   status?: string;
 };
@@ -57,6 +59,8 @@ export const PROJECTS: Project[] = [
     description:
       "A multi-chain token scanner and trading app. It ranks fresh tokens on Solana, Base, Ethereum, BNB Chain, Monad, Arc and Robinhood Chain by momentum, tracks every call from the market cap where it was spotted, and lets you buy with the stablecoins you already hold. Includes pro charts, paper trading, a Telegram bot and an Android app.",
     imageSrc: "/wraith-cover.jpg",
+    video: "/videos/wraith.mp4",
+    poster: "/videos/wraith.jpg",
     wide: true,
     technologies: ["Next.js", "TypeScript", "Three.js", "Solana", "MongoDB"],
     features: ["7 networks, one balance", "Live signal scanner", "Pro charts + paper trading", "Telegram alerts"],
@@ -73,6 +77,8 @@ export const PROJECTS: Project[] = [
     description:
       "A digital collectibles platform where users trade rare cards, build their collection, and connect with fellow enthusiasts. Built for early collectors with exclusive legendary card drops.",
     imageSrc: "/koka-hero.png",
+    video: "/videos/koka.mp4",
+    poster: "/videos/koka.jpg",
     technologies: ["Next.js", "TypeScript", "Tailwind", "React"],
     features: ["Digital card collecting", "Whitelist system", "Rarity tiers", "Early collector rewards"],
     githubLink: "https://github.com/yur1-dev/koka",
@@ -88,6 +94,8 @@ export const PROJECTS: Project[] = [
     description:
       "A modern creative platform built for artists and designers. Vyns delivers a seamless, high-performance experience for showcasing and discovering creative work.",
     imageSrc: "/vyns-hero.png",
+    video: "/videos/vyns.mp4",
+    poster: "/videos/vyns.jpg",
     technologies: ["Next.js", "TypeScript", "Tailwind", "React"],
     features: ["Creator profiles", "Portfolio showcase", "Smooth animations", "Mobile first"],
     githubLink: "https://github.com/yur1-dev/vyns-app",
@@ -103,6 +111,8 @@ export const PROJECTS: Project[] = [
     description:
       "An automated trading and asset management platform for the Solana ecosystem. Built for speed, reliability, and ease of use.",
     imageSrc: "/pumpbot-hero.png",
+    video: "/videos/pumpbot.mp4",
+    poster: "/videos/pumpbot.jpg",
     technologies: ["React", "Next.js", "Tailwind", "Node.js"],
     features: ["Asset management", "Automated trading", "Real-time data", "Mobile responsive"],
     githubLink: "https://github.com/yur1-dev/pumpbot",
@@ -118,6 +128,8 @@ export const PROJECTS: Project[] = [
     description:
       "A high-performance RPC gateway built for the Solana ecosystem. Lightning-fast transactions powered by The Beast and Gorilla for supercharged services.",
     imageSrc: "/svs-hero.png",
+    video: "/videos/svs.mp4",
+    poster: "/videos/svs.jpg",
     technologies: ["Next.js", "TypeScript", "Tailwind", "Solana"],
     features: ["Public RPC node access", "Developer tools", "Lightning fast", "Always on"],
     githubLink: "https://github.com/Rii1126/svs-portal",
@@ -136,6 +148,8 @@ export const EXTRA_PROJECTS: Project[] = [
     description:
       "An offline-first, installable POS for a real billiards and resto bar. Tables run on a timer (₱150 for the first hour, then by the minute), guests order from their own phone by scanning a QR code, and the kitchen, bar, setter and cashier each get their own live board with sound alerts. Includes bookings, shifts, stock with recipes and wastage, and a profit report. Synced across devices with Upstash Redis.",
     imageSrc: "/shots/bnb-tables.jpg",
+    video: "/videos/bnb.mp4",
+    poster: "/videos/bnb.jpg",
     gallery: ["/shots/bnb-tables.jpg", "/shots/bnb-kitchen.jpg"],
     technologies: ["Next.js 15", "TypeScript", "Tailwind", "PWA", "Upstash Redis"],
     features: ["Table timers + billing", "QR ordering per table", "Kitchen & bar boards", "Stock, shifts, profit reports"],
@@ -151,6 +165,8 @@ export const EXTRA_PROJECTS: Project[] = [
     description:
       "A 5v5 mobile hero shooter in Unity. Aim decides who survives, items decide who wins: Dota-style itemization and lanes with FPS/TPS combat and 10 to 15 minute matches. Five launch heroes (Gravedigger, Lamplighter, Stormcaller, Marsh Witch, Scarecrow), each with their own kit and ultimate. Currently a playable prototype with an Android build.",
     imageSrc: "/clashpoint.jpg",
+    video: "/videos/clashpoint.mp4",
+    poster: "/videos/clashpoint.jpg",
     pos: "62% 50%",
     technologies: ["Unity", "C#", "Android", "Blender"],
     features: ["5v5 hero shooter", "MOBA-style items & gold", "5 unique heroes + ultimates", "Android build"],
@@ -166,6 +182,8 @@ export const EXTRA_PROJECTS: Project[] = [
     description:
       "The full website and ordering system for 3RD SPACE, a café and community hangout open daily from 8am to midnight. Guests browse the live menu by category, order online and track their order, collect food and drink vouchers, check events, see the gallery and post on the community board. Behind it sits an admin dashboard for the team, a directory of partner shops, and an Android POS app.",
     imageSrc: "/shots/3rdspace-home.jpg",
+    video: "/videos/3rdspace.mp4",
+    poster: "/videos/3rdspace.jpg",
     gallery: ["/shots/3rdspace-home.jpg", "/shots/3rdspace-menu.jpg", "/shots/3rdspace-store.jpg"],
     technologies: ["Next.js 15", "MongoDB", "Tailwind", "Framer Motion", "AWS S3", "Capacitor"],
     features: ["Online ordering + order tracking", "Digital vouchers", "Events, gallery & community board", "Admin dashboard + Android POS"],

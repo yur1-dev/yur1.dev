@@ -618,3 +618,6 @@ html.cx,html.cx *{cursor:auto!important}
   .pf-info { padding: 8px 22px 26px; }
   .pf-tabs button { min-width: 0; padding: 16px 18px; }
 }
+
+.pf-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; background: #050507; }
+@media (prefers-reduced-motion: reduce) { .pf-video { display: none; } }

@@ -11,7 +11,8 @@ export default function Portfolio({ onOpen }: { onOpen: (p: Project) => void }) 
   const [shot, setShot] = useState(0);
   const tabs = useRef<HTMLDivElement>(null);
   const p = PROJECTS[i];
-  const shots = p.gallery ?? [p.imageSrc];
+  const imgs = p.gallery ?? [p.imageSrc];
+  const shots = p.video ? ["video", ...imgs] : imgs;
   const href = p.liveDemoLink ?? p.githubLink;
 
   const pick = (n: number) => {
@@ -36,8 +37,14 @@ export default function Portfolio({ onOpen }: { onOpen: (p: Project) => void }) 
         <div className="pf-shot">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div key={`${p.id}-${shot}`} className="pf-img" initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.35 }}>
-              <Image src={shots[shot]} alt="" fill sizes="300px" className="pf-bg" />
-              <Image src={shots[shot]} alt={p.title} fill sizes="(max-width: 900px) 100vw, 780px" style={{ objectFit: "contain" }} priority={i === 0} />
+              {shots[shot] === "video" ? (
+                <video className="pf-video" src={p.video} poster={p.poster} autoPlay muted loop playsInline preload="auto" aria-label={`${p.title} preview`} />
+              ) : (
+                <>
+                  <Image src={shots[shot]} alt="" fill sizes="300px" className="pf-bg" />
+                  <Image src={shots[shot]} alt={p.title} fill sizes="(max-width: 900px) 100vw, 780px" style={{ objectFit: "contain" }} priority={i === 0} />
+                </>
+              )}
             </motion.div>
           </AnimatePresence>
           {shots.length > 1 && (
