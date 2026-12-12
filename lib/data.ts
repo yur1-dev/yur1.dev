@@ -24,7 +24,7 @@ export const ME = {
   tz: "Asia/Manila",
   roles: ["dApps.", "AI trading tools.", "POS systems.", "websites.", "web systems."],
   github: "https://github.com/yur1-dev",
-  telegram: "https://t.me/yuri_dev",
+  telegram: "https://t.me/yur1_dev",
   linkedin: "https://www.linkedin.com/in/yuri-esber-9422b1227/",
   cv: "/marc_yuri_esber_cv.pdf",
 };
