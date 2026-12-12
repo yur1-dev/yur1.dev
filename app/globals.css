@@ -645,3 +645,9 @@ html.cx,html.cx *{cursor:auto!important}
 .sgroup-h { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; font: 500 12px var(--mono, "Space Mono", monospace); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
 .sgroup-h i { flex: 1; height: 1px; background: var(--border); }
 .sgroup-h em { font-style: normal; color: var(--accent, #a3e635); }
+
+/* hero legibility over the waves */
+.hero-cta .btn-ghost { background: rgba(10,10,12,.82); border-color: rgba(255,255,255,.28); color: #fff; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 6px 24px rgba(0,0,0,.45); }
+.hero-cta .btn-ghost:hover { background: rgba(var(--accent-rgb), .16); border-color: var(--accent); }
+.bday-face { background: rgba(10,10,12,.85); border: 1px solid rgba(255,255,255,.22); color: #e4e4e7; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 6px 24px rgba(0,0,0,.45); }
+.bday-back { background: linear-gradient(rgba(var(--accent-rgb), .12), rgba(var(--accent-rgb), .12)), rgba(10,10,12,.9); border-color: rgba(var(--accent-rgb), .55); color: #fff; }
