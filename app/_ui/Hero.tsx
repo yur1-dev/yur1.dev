@@ -74,7 +74,7 @@ export default function Hero() {
           </h1>
 
           <p className="lede" style={{ animationDelay: ".55s" }}>
-            Based in {ME.location}. I build dApps, AI trading tools, POS systems, games and the web systems around them, from first sketch to deploy.
+            Based in {ME.location}. I build dApps, AI trading tools, POS systems and the web systems around them, from first sketch to deploy.
           </p>
 
           <div className="hero-cta" style={{ animationDelay: ".7s" }}>

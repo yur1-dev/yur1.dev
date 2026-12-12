@@ -21,7 +21,7 @@ export const ME = {
   email: "yuriesb01@gmail.com",
   location: "Nueva Ecija & Tarlac, Philippines",
   tz: "Asia/Manila",
-  roles: ["dApps.", "AI trading tools.", "POS systems.", "websites.", "web systems.", "mobile games."],
+  roles: ["dApps.", "AI trading tools.", "POS systems.", "websites.", "web systems."],
   github: "https://github.com/yur1-dev",
   telegram: "https://t.me/yuri_dev",
   linkedin: "https://www.linkedin.com/in/yuri-esber-9422b1227/",
@@ -159,23 +159,6 @@ export const EXTRA_PROJECTS: Project[] = [
     status: "In production",
   },
   {
-    id: 12,
-    title: "Clashpoint",
-    subtitle: "Build your hero. Win the clash.",
-    description:
-      "A 5v5 mobile hero shooter in Unity. Aim decides who survives, items decide who wins: Dota-style itemization and lanes with FPS/TPS combat and 10 to 15 minute matches. Five launch heroes (Gravedigger, Lamplighter, Stormcaller, Marsh Witch, Scarecrow), each with their own kit and ultimate. Currently a playable prototype with an Android build.",
-    imageSrc: "/clashpoint.jpg",
-    video: "/videos/clashpoint.mp4",
-    poster: "/videos/clashpoint.jpg",
-    pos: "62% 50%",
-    technologies: ["Unity", "C#", "Android", "Blender"],
-    features: ["5v5 hero shooter", "MOBA-style items & gold", "5 unique heroes + ultimates", "Android build"],
-    year: "2026",
-    category: "Game / Mobile",
-    color: "#a855f7",
-    status: "In development",
-  },
-  {
     id: 13,
     title: "3rd Space",
     subtitle: "Where coffee, community and creativity come together",
@@ -235,14 +218,11 @@ export const STACK_GROUPS = [
     items: [{ name: "Solana", src: "/stack/solana.svg" }],
   },
   {
-    group: "Mobile & games",
+    group: "Mobile",
     items: [
       { name: "Capacitor", src: "/stack/capacitor.svg" },
       { name: "Android", src: "/stack/android.svg" },
       { name: "PWA", src: "/stack/pwa.svg" },
-      { name: "Unity", src: "/stack/unity.svg" },
-      { name: "C#", src: "/stack/csharp.svg" },
-      { name: "Blender", src: "/stack/blender.svg" },
     ],
   },
   {
@@ -257,7 +237,7 @@ export const STACK_GROUPS = [
 export const STACK = STACK_GROUPS.flatMap((g) => g.items);
 
 export const STATS = [
-  { n: 5, suffix: "+", label: "Years building" },
+  { n: 5, suffix: "+", label: "Years building, since 2021" },
   { n: 38, suffix: "", label: "Public repos" },
   { n: 25, suffix: "", label: "Live sites" },
   { n: 7, suffix: "", label: "Chains in Wraith" },

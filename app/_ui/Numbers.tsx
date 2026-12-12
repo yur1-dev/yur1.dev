@@ -88,7 +88,7 @@ export default function Numbers() {
               <div className="bnum sm">
                 <CountUp to={featured} />
               </div>
-              <div className="bsub">with write-ups above, plus games, POS and Web3</div>
+              <div className="bsub">with write-ups above, plus POS and Web3</div>
             </Spotlight>
           </Reveal>
 
